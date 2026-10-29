@@ -2,7 +2,7 @@
 
 Portfólio pessoal de Fausto Ramos, desenvolvedor web júnior. Site de três páginas (Início, Sobre mim e Contato) feito com **HTML, Tailwind CSS e JavaScript puro**, sem frameworks.
 
-🔗 **Site no ar:** https://faustoramosdossantos.github.io/fausto-ramos-portifolio/
+🔗 **Site no ar:** _(endereço do Vercel, a preencher depois do primeiro deploy)_
 
 > 🚧 Em construção: textos, links e imagens dos projetos ainda são placeholders.
 
@@ -82,18 +82,21 @@ npm run preview   # serve a dist/ localmente para conferir o resultado final
 - Abra a versão final com `npm run preview`. Abrir o `dist/index.html` com duplo clique não funciona, porque os caminhos e os módulos exigem um servidor.
 - A pasta `dist/` é gerada a cada build e não vai para o repositório.
 
-## Publicação (GitHub Pages)
+## Publicação (Vercel)
 
-O site é publicado automaticamente pelo **GitHub Actions**: a cada `git push` na branch `main`, o workflow `.github/workflows/deploy.yml` roda `npm run build` e publica a pasta `dist/`.
+O site é publicado pelo **[Vercel](https://vercel.com/)**, ligado a este repositório: a cada `git push` na branch `main`, ele roda `npm run build` e publica a pasta `dist/`. Branches e pull requests ganham um link de prévia.
 
-Pontos que fazem isso funcionar (e que quebram o site se esquecidos):
+Configuração do projeto no Vercel:
 
-- **Fonte do Pages:** em *Settings → Pages → Source*, deve estar **GitHub Actions** (e não "Deploy from a branch"), senão o GitHub publica os arquivos-fonte em vez do build.
-- **`base` no `vite.config.js`:** o site mora em `/fausto-ramos-portifolio/`, então o Vite precisa saber o nome do repositório. Se o repositório for renomeado, esse valor muda junto.
-- **Links relativos nos `.js`:** o `base` corrige os caminhos dos arquivos HTML, mas não os links escritos dentro dos templates JavaScript. Por isso os links usam `sobre.html` e `./`, e nunca `/sobre.html`, que apontaria para fora do site.
-- **`package-lock.json`:** precisa estar no repositório, porque o workflow usa `npm ci`.
+- **Framework:** Vite (detectado sozinho).
+- **Build command:** `npm run build`.
+- **Output directory:** `dist`.
 
-Para republicar sem mudar código, use *Actions → Publicar no GitHub Pages → Run workflow*.
+Pontos que fazem isso funcionar:
+
+- **Sem `base` no `vite.config.js`:** o Vercel serve o site na raiz do endereço, então o Vite usa o padrão (`/`). Um `base` com o nome do repositório, como o do GitHub Pages, faria os arquivos darem 404 e a página ficar vazia.
+- **Links relativos nos `.js`:** os links do menu e dos botões usam `sobre.html` e `./`, e não `/sobre.html`. Funciona na raiz do Vercel, no computador e também em hospedagens que servem o site numa subpasta.
+- **Lista de páginas no `vite.config.js`:** uma página `.html` nova precisa ser adicionada ali para entrar no build.
 
 ## Próximos passos
 
