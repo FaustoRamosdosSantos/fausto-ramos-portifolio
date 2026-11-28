@@ -1,11 +1,11 @@
 // Dados dos projetos: para adicionar um, é só copiar um bloco { ... }
 const projetos = [
   {
+    imagem: "public/agencia-de-viagens-projeto.png",
     titulo: "Agência de Viagens",
-    descricao:
-      "Site de uma agência de viagens (Ponto Alto).",
-    link: "#",
-    repositorio: "#",
+    descricao: "Site de uma agência de viagens (Ponto Alto).",
+    link: "https://agencia-de-viagens-six-coral.vercel.app/",
+    repositorio: "https://github.com/FaustoRamosdosSantos/agencia-de-viagens",
     tags: ["HTML", "Tailwind", "JavaScript"],
   },
   {
@@ -24,23 +24,23 @@ const projetos = [
     repositorio: "#",
     tags: ["HTML", "Tailwind", "JavaScript"],
   },
-]
+];
 
 // Gera o HTML de UM card
 function cardProjeto(projeto) {
   const tags = projeto.tags
     .map(
       (tag) => `
-        <span class="rounded-full bg-secondary px-2 py-0.5 font-mono text-[11px] text-secondary-foreground">${tag}</span>`
+        <span class="rounded-full bg-secondary px-2 py-0.5 font-mono text-[11px] text-secondary-foreground">${tag}</span>`,
     )
-    .join('')
+    .join("");
 
   return `
   <article class="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/40">
 
-    <!-- placeholder da imagem: troque por <img src="..."> quando tiver a captura de tela -->
-    <div class="flex aspect-[4/3] w-full items-center justify-center border-b border-border bg-muted font-mono text-xs text-muted-foreground">
-      imagem do projeto
+    
+    <div class="relative aspect-video w-full overflow-hidden bg-muted">
+      <img src="${projeto.imagem}" alt="Imagem do projeto" class="w-full h-full object-cover">
     </div>
 
     <div class="flex flex-1 flex-col gap-3 p-5">
@@ -68,12 +68,12 @@ function cardProjeto(projeto) {
       </div>
     </div>
   </article>
-  `
+  `;
 }
 
 // Função exportada: monta a seção inteira
 export function projetosSecao() {
-  const cards = projetos.map(cardProjeto).join('')
+  const cards = projetos.map(cardProjeto).join("");
 
   return `
 <section id="projetos" class="mx-auto max-w-5xl px-6 pb-24">
@@ -86,5 +86,5 @@ export function projetosSecao() {
     ${cards}
   </div>
 </section>
-`
+`;
 }
