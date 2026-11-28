@@ -1,37 +1,51 @@
-import { header } from './header.js'
-import { footer } from './footer.js'
+import { header } from "./header.js";
+import { footer } from "./footer.js";
 
 // Ícones (lucide) já prontos como SVG
 const icone = (desenho) => `
   <svg class="h-6 w-6 text-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     ${desenho}
-  </svg>`
+  </svg>`;
 
 const contatos = [
   {
-    nome: 'E-mail',
-    valor: 'fausto.brian@gmail.com',
-    link: 'mailto:fausto.brian@gmail.com',
-    icone: icone(`<rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />`),
+    nome: "E-mail",
+    valor: "fausto.brian@gmail.com",
+    link: "mailto:fausto.brian@gmail.com",
+    icone: icone(
+      `<rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />`,
+    ),
   },
   {
-    nome: 'GitHub',
-    valor: 'https://github.com/FaustoRamosdosSantos',
-    link: 'https://github.com/FaustoRamosdosSantos',
-    icone: icone(`<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" />`),
+    nome: "Whatsapp",
+    valor: "(11) 916854747",
+    link: "https://wa.me/5511916854747",
+    icone: icone(
+      `<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" /><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />`,
+    ),
   },
   {
-    nome: 'LinkedIn',
-    valor: 'https://www.linkedin.com/in/fausto-ramos-dos-santos-38825619b/',
-    link: 'https://www.linkedin.com/in/fausto-ramos-dos-santos-38825619b/',
-    icone: icone(`<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" />`),
+    nome: "Github",
+    valor: "FaustoRamosdosSantos",
+    link: "https://github.com/FaustoRamosdosSantos",
+    icone: icone(
+      `<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" />`,
+    ),
   },
-]
+  {
+    nome: "LinkedIn",
+    valor: "Fausto Ramos",
+    link: "https://www.linkedin.com/in/fausto-ramos-dos-santos-38825619b/",
+    icone: icone(
+      `<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" />`,
+    ),
+  },
+];
 
 const cards = contatos
   .map((c) => {
-    const alvo = c.link.startsWith('mailto') ? '' : 'target="_blank"'
+    const alvo = c.link.startsWith("mailto") ? "" : 'target="_blank"';
     return `
     <a href="${c.link}" ${alvo} rel="noopener noreferrer"
        class="group flex flex-col gap-3 rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40">
@@ -40,12 +54,12 @@ const cards = contatos
         <p class="text-sm font-semibold text-card-foreground">${c.nome}</p>
         <p class="mt-1 break-all font-mono text-xs text-muted-foreground transition-colors group-hover:text-primary">${c.valor}</p>
       </div>
-    </a>`
+    </a>`;
   })
-  .join('')
+  .join("");
 
-document.querySelector('#app').innerHTML = `
-${header('contato.html')}
+document.querySelector("#app").innerHTML = `
+${header("contato.html")}
 <main>
   <section class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
     <p class="font-mono text-sm text-primary">&lt;contato /&gt;</p>
@@ -54,9 +68,9 @@ ${header('contato.html')}
       Quer conversar sobre uma oportunidade, tirar dúvidas sobre algum projeto ou trocar uma ideia sobre desenvolvimento? Me chama por um dos canais abaixo.
     </p>
 
-    <div class="mt-10 grid gap-4 sm:grid-cols-3">${cards}
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">${cards}
     </div>
   </section>
 </main>
 ${footer()}
-`
+`;
