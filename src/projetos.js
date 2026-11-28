@@ -1,7 +1,7 @@
 // Dados dos projetos: para adicionar um, é só copiar um bloco { ... }
 const projetos = [
   {
-    imagem: "public/agencia-de-viagens-projeto.png",
+    imagem: "/agencia-de-viagens-projeto.png",
     titulo: "Agência de Viagens",
     descricao: "Site de uma agência de viagens (Ponto Alto).",
     link: "https://agencia-de-viagens-six-coral.vercel.app/",
