@@ -3,7 +3,8 @@ const projetos = [
   {
     imagem: "/agencia-de-viagens-projeto.png",
     titulo: "Agência de Viagens",
-    descricao: "Site de uma agência de viagens (Ponto Alto).",
+    descricao:
+      "Site de uma agência de viagens (Ponto Alto). Criei uma versão mockup do site original, tomando algumas liberdades autorais sobre o projeto.",
     link: "https://agencia-de-viagens-six-coral.vercel.app/",
     repositorio: "https://github.com/FaustoRamosdosSantos/agencia-de-viagens",
     tags: ["HTML", "Tailwind", "JavaScript"],
@@ -19,7 +20,7 @@ const projetos = [
   {
     titulo: "Aulas de Reforço",
     descricao:
-      "Site institucional do Phi Ensino, com apresentação das aulas e contato.",
+      "Site institucional do Phi Ensino - meu ambiente de aulas particulares. O site apresenta a minha proposta pedagógica.",
     link: "#",
     repositorio: "#",
     tags: ["HTML", "Tailwind", "JavaScript"],
@@ -46,11 +47,12 @@ function cardProjeto(projeto) {
     <div class="flex flex-1 flex-col gap-3 p-5">
       <div class="flex items-start justify-between gap-2">
         <h3 class="text-lg font-semibold text-card-foreground">${projeto.titulo}</h3>
-        <div class="flex flex-wrap justify-end gap-1.5">${tags}
-        </div>
       </div>
 
       <p class="flex-1 text-sm leading-relaxed text-muted-foreground">${projeto.descricao}</p>
+
+      <div class="flex flex-wrap justify-start gap-1.5">${tags}
+      </div>
 
       <div class="flex flex-col gap-2 pt-1">
         <a href="${projeto.link}" target="_blank" rel="noopener noreferrer"
