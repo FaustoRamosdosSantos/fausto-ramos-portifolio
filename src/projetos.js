@@ -10,12 +10,13 @@ const projetos = [
     tags: ["HTML", "Tailwind", "JavaScript"],
   },
   {
+    imagem: "/mozoes-projeto.png",
     titulo: "Memórias de Amor",
     descricao:
       "Aplicativo web (Mozões) que registra os momentos do casal, pensado como template para quem quiser usar com a namorada ou o namorado.",
-    link: "#",
-    repositorio: "#",
-    tags: ["JavaScript", "Tailwind", "Web App"],
+    link: "https://mozoes-demonstracao.vercel.app/",
+    repositorio: "https://github.com/FaustoRamosdosSantos/mozoes-publico",
+    tags: ["TypeScript", "Tailwind", "React"],
   },
   {
     titulo: "Aulas de Reforço",
