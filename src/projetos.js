@@ -19,12 +19,13 @@ const projetos = [
     tags: ["TypeScript", "Tailwind", "React"],
   },
   {
+    imagem: "/aulas-reforco-projeto.png",
     titulo: "Aulas de Reforço",
     descricao:
       "Site institucional do Phi Ensino - meu ambiente de aulas particulares. O site apresenta a minha proposta pedagógica.",
-    link: "#",
-    repositorio: "#",
-    tags: ["HTML", "Tailwind", "JavaScript"],
+    link: "https://aulas-de-reforco-gamma.vercel.app/",
+    repositorio: "https://github.com/FaustoRamosdosSantos/aulas-de-reforco",
+    tags: ["React", "Tailwind", "TypeScript"],
   },
 ];
 
