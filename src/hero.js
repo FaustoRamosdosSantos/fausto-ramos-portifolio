@@ -13,7 +13,7 @@ export function hero() {
     </h1>
 
     <p class="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-      Desenvolvedor web júnior apaixonado por construir interfaces e
+      Desenvolvedor web apaixonado por construir interfaces e
       aprender algo novo a cada projeto. Abaixo estão algumas das
       aplicações que desenvolvi.
     </p>
@@ -35,5 +35,5 @@ export function hero() {
     </div>
   </div>
 </section>
-`
+`;
 }
