@@ -4,7 +4,7 @@ const projetos = [
     imagem: "/agencia-de-viagens-projeto.png",
     titulo: "Agência de Viagens",
     descricao:
-      "Site de uma agência de viagens (Ponto Alto). Criei uma versão mockup do site original, tomando algumas liberdades autorais sobre o projeto.",
+      "Site de uma agência de viagens (Ponto Alto). Site que desenvolvi para uma cliente real; esta é uma versão de demonstração com conteúdo adaptado.",
     link: "https://agencia-de-viagens-six-coral.vercel.app/",
     repositorio: "https://github.com/FaustoRamosdosSantos/agencia-de-viagens",
     tags: ["HTML", "Tailwind", "JavaScript"],

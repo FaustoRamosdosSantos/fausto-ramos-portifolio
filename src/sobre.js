@@ -1,28 +1,28 @@
-import { header } from './header.js'
-import { footer } from './footer.js'
+import { header } from "./header.js";
+import { footer } from "./footer.js";
 
-const base = import.meta.env.BASE_URL
+const base = import.meta.env.BASE_URL;
 
 const habilidades = [
-  'HTML',
-  'CSS',
-  'JavaScript',
-  'Tailwind CSS',
-  'Vite',
-  'Git e GitHub',
-  'Supabase',
-  'PostgreSQL',
-]
+  "HTML",
+  "CSS",
+  "JavaScript",
+  "Tailwind CSS",
+  "Vite",
+  "Git e GitHub",
+  "Supabase",
+  "PostgreSQL",
+];
 
 const tags = habilidades
   .map(
     (skill) => `
-      <span class="rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-card-foreground">${skill}</span>`
+      <span class="rounded-full border border-border bg-card px-3 py-1 font-mono text-xs text-card-foreground">${skill}</span>`,
   )
-  .join('')
+  .join("");
 
-document.querySelector('#app').innerHTML = `
-${header('sobre.html')}
+document.querySelector("#app").innerHTML = `
+${header("sobre.html")}
 <main>
   <section class="mx-auto max-w-5xl px-6 py-16 sm:py-24">
     <p class="font-mono text-sm text-primary">&lt;sobre-mim /&gt;</p>
@@ -41,14 +41,14 @@ ${header('sobre.html')}
           sou professor particular de matemática, física e inglês.
         </p>
         <p>
-          Voltei a programar em 2026, depois que alunos me sugeriram olhar para o uso de IA no
+          Voltei a programar em 2025, depois que alunos me sugeriram olhar para o uso de IA no
           desenvolvimento de aplicativos. Comecei por aí, mas logo quis entender a base. Hoje
           trabalho com HTML, CSS, JavaScript, Tailwind e Vite, e estudo TypeScript e SQL avançado.
           Eu planejo a arquitetura, peço à IA as funções que especifiquei e reviso tudo antes de
           integrar ao projeto.
         </p>
         <p>
-          Procuro uma vaga CLT como desenvolvedor full stack júnior e também aceito projetos de
+          Procuro uma vaga CLT como desenvolvedor full stack e também aceito projetos de
           clientes pequenos. O que mais gosto de fazer é planejar o produto: pensar em como as
           pessoas vão usá-lo e onde a experiência pode melhorar. Dar aula me acostumou a olhar as
           coisas do lado de quem está do outro lado da tela, e quero levar isso para o trabalho com
@@ -62,4 +62,4 @@ ${header('sobre.html')}
   </section>
 </main>
 ${footer()}
-`
+`;
