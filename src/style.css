@@ -45,9 +45,9 @@
   --radius: 0.625rem;
   --background: oklch(0.16 0.025 255);
   --foreground: oklch(0.94 0.01 250);
-  --card: oklch(0.20 0.03 255);
+  --card: oklch(0.2 0.03 255);
   --card-foreground: oklch(0.94 0.01 250);
-  --primary: oklch(0.80 0.16 75);
+  --primary: oklch(0.8 0.16 75);
   --primary-foreground: oklch(0.18 0.03 255);
   --secondary: oklch(0.25 0.035 255);
   --secondary-foreground: oklch(0.94 0.01 250);
@@ -55,13 +55,13 @@
   --muted-foreground: oklch(0.66 0.02 255);
   --accent: oklch(0.25 0.035 255);
   --accent-foreground: oklch(0.94 0.01 250);
-  --destructive: oklch(0.60 0.20 25);
+  --destructive: oklch(0.6 0.2 25);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.80 0.16 75);
+  --ring: oklch(0.8 0.16 75);
   --surface: oklch(0.22 0.03 255);
   --surface-foreground: oklch(0.94 0.01 250);
-  --glow: oklch(0.80 0.16 75 / 18%);
+  --glow: oklch(0.8 0.16 75 / 18%);
 }
 
 @layer base {
@@ -88,6 +88,38 @@
       linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
       linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
     background-size: 48px 48px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    mask-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      black 40%,
+      transparent 100%
+    );
   }
+}
+/* Iluminação da grade seguindo o mouse */
+.hero-grid-glow {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+
+  background-size: 48px 48px;
+
+  mask-image: radial-gradient(
+    circle 180px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    black 0%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    circle 180px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    black 0%,
+    transparent 100%
+  );
+
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+/* Ativa a iluminação quando o mouse entra no Hero */
+.hero:hover .hero-grid-glow {
+  opacity: 1;
 }

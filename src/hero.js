@@ -1,8 +1,12 @@
 export function hero() {
   return `
-<section class="relative overflow-hidden">
+<section class="hero relative overflow-hidden">
   <!-- grade quadriculada de fundo -->
   <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <!-- camada de iluminação que acompanha o mouse -->
+  <div class="hero-grid-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
 
   <div class="relative mx-auto flex max-w-5xl flex-col items-center px-6 py-24 text-center sm:py-32">
     <p class="font-mono text-sm text-primary">&lt;olá, mundo /&gt;</p>
